@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<%- include('partials/head') %> 
+<head>
+</head>
+<body> 
+    <div class="matrix-grid"></div> 
+
+    <%- include('partials/nav') %> 
+
+    <div class="setup-container">
+        
+        <header class="setup-hero">
+            <h1>START_WORK // NOW</h1>
+            <p style="color: #9fb8c5; font-size: 1.15rem;">Initialization of WNL ecosystem cores in local environment</p>
+        </header>
+
+        <div class="demo-notice-box reveal-item">
+            <div class="notice-icon">[STATUS: IN_DEVELOPMENT]</div>
+            <p><strong>Please note:</strong> Due to complex legal mechanisms and deep integration with the Google Drive API, preparing a secure public live demo requires time. Currently, the live demo environment is under active development. A full cloud-based deployment will be launched later; for now, you can deploy the core environment locally.</p>
+        </div>
+
+        <div class="deploy-grid reveal-item">
+            
+            <div class="guide-steps">
+                <div class="step-block">
+                    <h3><span class="step-number">01.</span> Source Code Acquisition</h3>
+                    <p>Download the stable release of the Wlite core directly from our official repository on GitHub using the button below, or clone the project via your git terminal.</p>
+                    
+                    <a href="https://github.com/david9sargsian9s/Wlite/archive/refs/heads/main.zip" class="github-download-btn" download>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download Source (ZIP)
+                    </a>
+                </div>
+
+                <div class="step-block">
+                    <h3><span class="step-number">02.</span> Local Initialization</h3>
+                    <p>After extracting the archive, navigate to the project root directory, install the required Node.js dependencies, and launch the environment in development mode.</p>
+                </div>
+            </div>
+
+            <div class="terminal-window-wrapper">
+                <div class="terminal-code-block">
+                    git clone https://github.com/david9sargsian9s/Wlite.git<br>
+                    cd wlite<br><br>
+                    
+                    npm install<br><br>
+                    
+                    cp .env.example .env<br><br>
+                    
+                    npm run dev
+                </div>
+            </div>
+
+        </div>
+
+        <section class="docs-invite-section reveal-item">
+            <h2>CRITICAL // READ_DOCUMENTATION</h2>
+            <p>We strongly urge all users, especially developers, to review the documentation in detail before configuring and customizing the core. This prevents core runtime errors during the integration of Mongoose tokens, authentication sessions, and Google Drive API settings.</p>
+            <a href="/docs" class="docs-link-btn">Open Documentation</a>
+        </section>
+
+    </div>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.12 }); 
+
+        document.querySelectorAll('.reveal-item').forEach(section => { 
+            observer.observe(section); 
+        }); 
+    </script> 
+    <script src="/js/animation.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+body {
+    background-color: #05070d;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #eefcff;
+    overflow-x: hidden;
+}
+
+@font-face {
+    font-family: 'Terminus';
+    src: url('/fonts/terminus-ttf-4.49.3/TerminusTTF-Bold-4.49.3.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.setup-container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    padding: 4rem 0 8rem 0;
+}
+
+.setup-hero {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.setup-hero h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: #7ffcff;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.demo-notice-box {
+    background: rgba(255, 170, 0, 0.05);
+    border: 1px dashed rgba(255, 170, 0, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 0 30px rgba(255, 170, 0, 0.02);
+}
+
+.demo-notice-box .notice-icon {
+    color: #ffaa00;
+    font-family: 'Terminus', monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    background: rgba(255, 170, 0, 0.1);
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.demo-notice-box p {
+    color: #e0ccaf;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.deploy-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-bottom: 5rem;
+}
+
+.guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.step-block h3 {
+    font-size: 1.3rem;
+    color: #eefcff;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.step-number {
+    color: #00ffff;
+    font-family: 'Terminus', monospace;
+}
+
+.step-block p {
+    color: #9fb8c5;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.github-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #0b1118;
+    border: 1px solid #00ffff;
+    color: #00ffff;
+    padding: 0.8rem 1.8rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+    cursor: pointer;
+}
+
+.github-download-btn:hover {
+    background: #00ffff;
+    color: #05070d;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.terminal-code-block {
+    background: #080d12;
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 1.5rem;
+    font-family: 'Terminus', monospace;
+    color: #8df7ff;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    position: relative;
+}
+
+.terminal-code-block::before {
+    content: "BASH";
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    font-size: 0.7rem;
+    color: rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+.docs-invite-section {
+    background: #0b1118;
+    border: 1px solid rgba(0, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.docs-invite-section::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(0,255,255,0.06), transparent 70%);
+    pointer-events: none;
+}
+
+.docs-invite-section h2 {
+    font-size: 1.8rem;
+    color: #7ffcff;
+    margin-bottom: 1rem;
+}
+
+.docs-invite-section p {
+    width: min(700px, 100%);
+    margin: 0 auto 2rem auto;
+    color: #9fb8c5;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.docs-link-btn {
+    display: inline-block;
+    background: #00ffff;
+    color: #05070d;
+    padding: 0.9rem 2.2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+}
+
+.docs-link-btn:hover {
+    background: #ffffff;
+    color: #05070d;
+    box-shadow: 0 5px 25px rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.demo-notice-box {
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.demo-notice-box:hover {
+    border-color: rgba(255, 170, 0, 0.6);
+    box-shadow: 0 0 25px rgba(255, 170, 0, 0.08);
+}
+
+.demo-notice-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 170, 0, 0.05), transparent);
+    transform: skewX(-25deg);
+    animation: noticeGlance 6s infinite ease-in-out;
+}
+
+@keyframes noticeGlance {
+    0% { left: -100%; }
+    20% { left: 150%; }
+    100% { left: 150%; }
+}
+
+.terminal-code-block {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.terminal-code-block:hover {
+    border-color: rgba(0, 255, 255, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.step-block {
+    transition: transform 0.3s ease;
+}
+
+.step-block:hover {
+    transform: translateX(5px);
+}
+
+.step-number {
+    display: inline-block;
+    animation: pulseCyan 2s infinite ease-in-out;
+}
+
+@keyframes pulseCyan {
+    0%, 100% { opacity: 0.6; text-shadow: 0 0 0px rgba(0,255,255,0); }
+    50% { opacity: 1; text-shadow: 0 0 8px rgba(0,255,255,0.6); }
+}
+
+.github-download-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.github-download-btn:hover svg {
+    transform: translateY(2px);
+}
+
+.docs-invite-section {
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.docs-invite-section:hover {
+    border-color: rgba(0, 255, 255, 0.3);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 255, 255, 0.02);
+}
+
+@media (max-width: 968px) {
+    .deploy-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .docs-invite-section {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .demo-notice-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+}

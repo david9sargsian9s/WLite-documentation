@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<%- include('partials/head') %> 
+<body> 
+    <div class="matrix-grid"></div> 
+
+    <%- include('partials/nav') %> 
+
+    <section class="welcome-section"> 
+        <div class="quote-container"> 
+            <h1 class="typing-text">PROJECT_ROADMAP // UPDATE</h1>
+            <p class="sub-quote">"Tracking development vectors and ecosystem milestones."</p> 
+        </div> 
+    </section> 
+
+    <section class="roadmap-section reveal-item">
+        <div class="roadmap-header">
+            <h2>DEVELOPMENT_TIMELINE</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill"></div>
+            </div>
+        </div>
+        
+        <div class="timeline-container">
+            <div class="timeline-item completed">
+                <div class="timeline-badge">COMPLETED</div>
+                <div class="timeline-content">
+                    <div class="phase-tag">PHASE 01 // DEPLOYED</div>
+                    <h3 class="timeline-title">Core Architecture</h3>
+                    <p class="timeline-desc">Initial building of Webit Web OS engine and reactive ssr-forge-TS architecture for WLite client environments.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item completed">
+                <div class="timeline-badge">COMPLETED</div>
+                <div class="timeline-content">
+                    <div class="phase-tag">PHASE 02 // DEPLOYED</div>
+                    <h3 class="timeline-title">Secure Pipelines</h3>
+                    <p class="timeline-desc">Integration of Virtual File System (VFS) layers, Google Cloud bindings, and native single-user socket routing.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item active">
+                <div class="timeline-badge-active">IN WORK</div>
+                <div class="timeline-content">
+                    <div class="phase-tag-active">PHASE 03 // IN DEVELOPMENT</div>
+                    <h3 class="timeline-title">Client-Side Integration</h3>
+                    <p class="timeline-desc">Optimizing client-side workspace workflows within the ssr-forge-TS framework and stabilizing the initial architecture of the custom wnpm package manager registry inside the browser runtime.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item planned">
+                <div class="timeline-badge-planned">PLANNED</div>
+                <div class="timeline-content">
+                    <div class="phase-tag-planned">PHASE 04 // FUTURE</div>
+                    <h3 class="timeline-title">Custom IDE & Extended Runtimes</h3>
+                    <p class="timeline-desc">Building a fully functional custom text and code editor component into the interface, expanding the virtual workspace environment, and creating visual tracking tools for active project modules.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section reveal-item">
+        <h2 class="section-title">FREQUENT_QUESTIONS</h2>
+        <div class="faq-container">
+            <div class="faq-accordion-item">
+                <button class="faq-trigger">
+                    <span>What is the purpose of WLite?</span>
+                    <span class="faq-icon-status"></span>
+                </button>
+                <div class="faq-panel">
+                    <div class="faq-content-inner">
+                        WLite is designed exclusively to run entirely inside web browsers, or deploy as a lightweight standalone desktop interface through Electron and Tauri application wrappers.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-accordion-item">
+                <button class="faq-trigger">
+                    <span>Is my file data secure on the virtual storage?</span>
+                    <span class="faq-icon-status"></span>
+                </button>
+                <div class="faq-panel">
+                    <div class="faq-content-inner">
+                        Yes, all data streams are processed directly through isolated sandboxes using encrypted local configurations or your personal Google Drive authorization bridges.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feedback-section reveal-item">
+        <h2 class="section-title">DEVELOPER_CONTACT</h2>
+        <div class="feedback-container">
+            <% if (locals.user) { %>
+                <form action="/api/support/ask" method="POST" class="qa-form">
+                    <p class="form-status-text">Authenticated as: <span class="user-badge"><%= user.username || user.email %></span></p>
+                    <div class="input-wrapper">
+                        <textarea name="question" placeholder="Type your architectural question or terminal report here..." required></textarea>
+                    </div>
+                    <button type="submit" class="send-btn">Transmit Query</button>
+                </form>
+            <% } else { %>
+                <div class="auth-lock-card">
+                    <div class="lock-icon">[ACCESS_DENIED]</div>
+                    <h3>Authentication Required</h3>
+                    <p>You must be authorized in the WNL network database to submit direct text inquiries to the project developers.</p>
+                    <a href="/auth/login" class="auth-redirect-btn">Authorize Node</a>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 }); 
+
+        document.querySelectorAll('.reveal-item').forEach(section => { 
+            observer.observe(section); 
+        });
+
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const parent = trigger.parentElement;
+                const panel = trigger.nextElementSibling;
+                
+                if (parent.classList.contains('active')) {
+                    panel.style.maxHeight = null;
+                    parent.classList.remove('active');
+                } else {
+                    document.querySelectorAll('.faq-accordion-item.active').forEach(activeItem => {
+                        activeItem.classList.remove('active');
+                        activeItem.querySelector('.faq-panel').style.maxHeight = null;
+                    });
+                    parent.classList.add('active');
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        });
+    </script> 
+    <script src="/js/animation.js"></script>
+</body>
+</html>

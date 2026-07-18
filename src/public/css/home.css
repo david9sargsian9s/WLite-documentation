@@ -1,0 +1,506 @@
+@font-face {
+    font-family: 'Terminus';
+    src: url('/fonts/terminus-ttf-4.49.3/TerminusTTF-Bold-4.49.3.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+* { 
+margin: 0; 
+padding: 0; 
+box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body { 
+background-color: #05070d;  
+font-family: 'Segoe UI', sans-serif; 
+overflow-x: hidden;
+}
+
+/* ==========================================================
+   BASE & HOME CONTROLLER
+========================================================== */
+.home {
+    width: 100%;
+    min-height: 100vh;
+    background: #05070d;
+    /* background: #27449d; */
+    color: #eefcff;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+section h2 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: #7ffcff;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+section h3 {
+    font-size: 1.4rem;
+    color: #eefcff;
+    margin-bottom: 1rem;
+}
+
+section p {
+    color: #9fb8c5;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================
+   HERO SECTION
+========================================================== */
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 4rem 2rem;
+    overflow: hidden;
+}
+
+.hero__background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero__background::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: min(900px, 100vw);
+    height: min(900px, 100vw);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,255,.12), rgba(0,255,255,.05), transparent 72%);
+}
+
+.hero__content {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero__logo {
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    user-select: none;
+    animation: logoGlow 3s ease forwards;
+}
+
+@keyframes logoGlow {
+    0% { opacity:0; transform:scale(.85); filter: drop-shadow(0 0 0px cyan); }
+    20% { opacity:1; transform:scale(1); filter: drop-shadow(0 0 12px #00ffff); }
+    35% { filter: drop-shadow(0 0 40px #00ffff); }
+    55% { filter: drop-shadow(0 0 8px #00ffff); }
+    75% { filter: drop-shadow(0 0 34px #00ffff); }
+    100% { filter: drop-shadow(0 0 14px #00ffff); }
+}
+
+.hero__title {
+    margin-top: 2rem;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    text-align: center;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.hero__subtitle {
+    width: min(700px, 100%);
+    margin-top: 1.5rem;
+    color: #9fb8c5;
+    text-align: center;
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.hero__scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 5;
+}
+
+.hero__scroll-line {
+    width: 2px;
+    height: 60px;
+    background: #00ffff;
+    animation: scrollLine 2s infinite;
+}
+
+.hero__scroll-text {
+    color: #7fb3c4;
+    font-size: .8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+@keyframes scrollLine {
+    0% { opacity:.2; transform:translateY(0); }
+    50% { opacity:1; transform:translateY(10px); }
+    100% { opacity:.2; transform:translateY(0); }
+}
+
+.hero__spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #7ffcff;
+    box-shadow: 0 0 12px #00ffff, 0 0 22px #00ffff;
+    animation: spark 7s infinite;
+}
+
+.hero__spark--1 { top: 22%; left: 24%; }
+.hero__spark--2 { right: 22%; top: 32%; animation-delay: 2s; }
+.hero__spark--3 { bottom: 18%; left: 58%; animation-delay: 4s; }
+
+@keyframes spark {
+    0%, 100% { opacity:0; transform:scale(.4); }
+    50% { opacity:1; transform:scale(1.8); }
+}
+
+/* ==========================================================
+   GLOBAL SECTION BOUNDS
+========================================================== */
+section {
+    width: min(1200px, 90%);
+    margin-inline: auto;
+    padding: 6rem 0;
+}
+
+/* ==========================================================
+   TERMINAL SECTION
+========================================================== */
+.terminal {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.terminal__window {
+    background: #0b1118;
+    border: 1px solid rgba(0,255,255,.15);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 35px rgba(0,255,255,.03);
+    width: 100%;
+}
+
+.terminal__header {
+    display: flex;
+    gap: 8px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    background: #080d12;
+}
+
+.terminal__header span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #00ffff;
+    opacity: .4;
+}
+
+.terminal__header span:nth-child(2) { opacity: .6; }
+.terminal__header span:nth-child(3) { opacity: .8; }
+
+.terminal__body {
+    overflow-x: auto;
+}
+
+.terminal__content {
+    margin: 0;
+    padding: 1.8rem;
+    font-family: 'Terminus', monospace;
+    font-weight: 700;
+    color: #8df7ff;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* ==========================================================
+   ABOUT SECTION
+========================================================== */
+.about {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about__project {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: #0b1118;
+    border-radius: 16px;
+    border: 1px solid rgba(0,255,255,.12);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.about__project img {
+    width: 90px;
+    height: auto;
+    margin-bottom: 1.5rem;
+}
+
+.about__project p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* ==========================================================
+   TECHNOLOGIES SECTION
+========================================================== */
+.technologies__header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 2.5rem;
+}
+
+.technologies__header img {
+    width: 60px;
+    height: auto;
+}
+
+.technologies__header h2 {
+    margin-bottom: 0;
+}
+
+.technologies__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.technologies__badges span {
+    padding: .6rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0,255,255,.12);
+    background: #0b1118;
+    color: #9ffcff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    user-select: none;
+}
+
+.technologies__badges span:hover {
+    transform: translateY(-3px);
+    border-color: #00ffff;
+    box-shadow: 0 5px 15px rgba(0,255,255,.2);
+    color: #ffffff;
+}
+
+#TIMG {
+    width: 150px;
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (BREAKPOINTS)
+========================================================== */
+@media (max-width: 968px) {
+    section {
+        padding: 4rem 0;
+    }
+    
+    .terminal,
+    .about {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .about__project {
+        padding: 2rem 1.5rem;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (UNIVERSAL & ULTRA-SMALL SCREENS)
+========================================================== */
+
+@media (max-width: 968px) {
+    section {
+        padding: 3.5rem 0;
+    }
+    
+    .terminal,
+    .about {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .about__project {
+        padding: 2.5rem 1.5rem;
+    }
+}
+
+/* Specific adaptation for small screens (iPhone SE, ZenFone etc. > 320px) */
+@media (max-width: 480px) {
+    section {
+        padding: 2.5rem 0;
+        width: 92%; 
+    }
+
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    .hero__logo {
+        width: 180px; 
+    }
+
+    .hero__title {
+        font-size: 2rem; 
+        letter-spacing: 1px;
+    }
+
+    .hero__subtitle {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-top: 1rem;
+    }
+
+    .hero__scroll {
+        bottom: 15px;
+    }
+
+    .hero__scroll-line {
+        height: 40px;
+    }
+
+    /* Terminal */
+    .terminal__window {
+        border-radius: 10px;
+    }
+
+    .terminal__header {
+        padding: 10px 14px;
+    }
+
+    .terminal__content {
+        padding: 1.2rem;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        white-space: pre;
+        overflow-x: auto;
+    }
+
+    .about__project {
+        padding: 1.8rem 1rem;
+    }
+
+    .about__project img {
+        width: 70px;
+    }
+
+    .technologies__header {
+        gap: 12px;
+        margin-bottom: 1.8rem;
+    }
+
+    .technologies__header img {
+        width: 45px;
+    }
+
+    .technologies__badges {
+        gap: 8px;
+    }
+
+    .technologies__badges span {
+        padding: .5rem .9rem;
+        font-size: 0.8rem;
+        border-radius: 6px;
+    }
+}
+
+.technologies__header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 2.5rem;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.technologies__header img, 
+#TIMG {
+    width: 150px;
+    max-width: 35%;
+    height: auto;
+    object-fit: contain;
+}
+
+.technologies__header h2 {
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 200px;
+}
+
+@media (max-width: 968px) {
+    .technologies__header {
+        gap: 16px;
+        margin-bottom: 2rem;
+    }
+    
+    #TIMG {
+        width: 110px;
+    }
+}
+
+@media (max-width: 480px) {
+    .technologies__header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        margin-bottom: 1.8rem;
+    }
+
+    .technologies__header img,
+    #TIMG {
+        width: 90px;
+        max-width: 50%;
+    }
+
+    .technologies__header h2 {
+        min-width: 100%;
+    }
+}

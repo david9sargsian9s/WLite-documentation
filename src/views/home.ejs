@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<%- include('partials/head') %> 
+<body> 
+<%- include('partials/nav') %> 
+
+<main class="home">
+
+    <!-- ========================================= -->
+    <!-- HERO -->
+    <!-- ========================================= -->
+    <section class="hero">
+
+        <div class="hero__background">
+            <span class="hero__spark hero__spark--1"></span>
+            <span class="hero__spark hero__spark--2"></span>
+            <span class="hero__spark hero__spark--3"></span>
+        </div>
+
+        <div class="hero__content">
+            <img
+                src="/images/WLite-logoRBG.webp"
+                alt="WNL Project"
+                class="hero__logo"
+                id="heroLogo"
+            >
+            <h1 class="hero__title">
+                Build the Web.
+                <br>
+                Not Just Websites.
+            </h1>
+            <p class="hero__subtitle">
+                The official ecosystem behind WLite,
+                Webit and future WNL technologies.
+            </p>
+        </div>
+
+        <div class="hero__scroll">
+            <span class="hero__scroll-line"></span>
+            <span class="hero__scroll-text">Scroll</span>
+        </div>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- TERMINAL -->
+    <!-- ========================================= -->
+    <section id="features" class="terminal reveal-item">
+
+        <div class="terminal__window">
+            <div class="terminal__header">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="terminal__body" id="terminal">
+<pre class="terminal__content">
+$ wnl init
+Initializing WNL Core...
+Loading WLite...
+Loading Webit...
+Checking Environment...
+Ready.
+$</pre>
+            </div>
+        </div>
+
+        <div class="terminal__description">
+            <h2>Everything starts with one command.</h2>
+            <p>
+                WNL provides a modern ecosystem for
+                building scalable web applications.
+            </p>
+            <p>
+                From the core engine to integrated
+                subsystems, every component is designed
+                around performance, simplicity,
+                and long-term maintainability.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- ABOUT -->
+    <!-- ========================================= -->
+    <section id="about" class="about reveal-item">
+
+        <div class="about__content">
+            <h2>About WNL</h2>
+            <p>
+                WNL is a unified ecosystem designed to
+                simplify the creation of modern web
+                applications.
+            </p>
+            <p>
+                Every official subsystem is developed
+                around a shared architecture, common
+                standards, and consistent developer
+                experience.
+            </p>
+        </div>
+
+        <div class="about__project">
+            <img src="/images/WNLproject-logo-L.webp" alt="WNL">
+            <h3>Powered by WNL Project</h3>
+            <p>The central ecosystem powering every official WNL technology.</p>
+        </div>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- TECHNOLOGIES -->
+    <!-- ========================================= -->
+    <section class="technologies reveal-item">
+
+        <div class="technologies__header">
+            <img src="/images/WLite-logoRBG.webp" id="TIMG" alt="WNL">
+            <h2>Technologies</h2>
+        </div>
+
+        <div class="technologies__badges">
+            <span>MIT</span>
+            <span>WNL LICENSE</span>
+            <span>SSR Forge TS</span>
+            <span>TypeScript</span>
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>EJS</span>
+            <span>MongoDB</span>
+            <span>Mongoose</span>
+            <span>Passport.js</span>
+            <span>JWT</span>
+            <span>SCSS</span>
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, { threshold: 0.12 }); 
+
+document.querySelectorAll('.reveal-item').forEach(section => { 
+    observer.observe(section); 
+}); 
+</script> 
+<script src="/js/animation.js"></script>
+</body>
+</html>
