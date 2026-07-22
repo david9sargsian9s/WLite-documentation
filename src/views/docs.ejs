@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %> 
+<body>
+
+  <%- include('partials/nav') %> 
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <strong>WLite Docs 📚</strong>
+    <button class="menu-toggle" id="menuBtn">Chapters ☰</button>
+  </header>
+
+  <div class="docs-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <h2>🌐 WNL Navigation</h2>
+      <ul class="volume-list">
+        <% volumes.forEach(vol => { %>
+          <li class="volume-item">
+            <a href="/docs/<%= vol.volumeId %>" class="volume-link <%= vol.volumeId === currentVolume.volumeId ? 'active' : '' %>">
+              <%= vol.shortTitle %>
+            </a>
+            
+            <% if (currentVolume && currentVolume.volumeId === vol.volumeId && vol.chapters) { %>
+              <ul class="docs-submenu">
+                <% vol.chapters.forEach(chap => { %>
+                  <li class="submenu-item">
+                    <span class="submenu-title"><%= chap.title %></span>
+                    <% if (chap.topics) { %>
+                      <ul class="topic-list">
+                        <% chap.topics.forEach(topic => { %>
+                          <li class="topic-item">
+                            <a href="/docs/<%= vol.volumeId %>#<%= topic.anchor %>" class="topic-link">
+                              <%= topic.title %>
+                            </a>
+                          </li>
+                        <% }) %>
+                      </ul>
+                    <% } %>
+                  </li>
+                <% }) %>
+              </ul>
+            <% } %>
+
+          </li>
+        <% }) %>
+      </ul>
+    </aside>
+
+    <!-- Main Content Dynamic Zone -->
+    <main class="main-content">
+      <% if (user && (user.role === 'moderator' || user.role === 'admin')) { %>
+        <span class="admin-badge">⚡ Moderator Access Matrix Active</span>
+        <a href="/docs/<%= currentVolume.volumeId %>/edit" style="color: var(--accent); margin-left: 10px; font-size: 0.9rem;">[Edit Chapter]</a>
+      <% } %>
+
+      <h1 class="volume-title">
+        <%= currentVolume ? currentVolume.title : 'Welcome to WLite Docs' %>
+      </h1>
+      
+      <div class="markdown-body">
+        <% if (currentVolume) { %>
+          <%- currentVolume.content %>
+        <% } else { %>
+          <p>The core documentation modules are currently being synchronized. Please check back shortly or select a chapter from the navigation menu if available.</p>
+        <% } %>
+      </div>
+    </main>
+
+    
+  </div>
+  
+  <%- include('partials/footer') %>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    if(menuBtn && sidebar) {
+      menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        menuBtn.textContent = sidebar.classList.contains('open') ? 'Close ✕' : 'Chapters ☰';
+      });
+    }
+  </script>
+</body>
+</html>

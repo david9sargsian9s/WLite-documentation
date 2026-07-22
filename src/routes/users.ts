@@ -20,7 +20,6 @@ router.patch('/api/users/:id', getAccessFromCheck, checkPermission('update', 'us
 /* DELETE user info. */
 router.delete('/api/users/:id', getAccessFromCheck, checkPermission('delete', 'user', true), user.deleteUser);
 
-
 // RENDER PAGES
 
 /* GET home page. */
@@ -35,8 +34,12 @@ router.get('/auth/register', render.getRegPage);
 /* GET roadmap page. */
 router.get('/roadmap', optionalAuth, render.getRoadmapPage);
 
-/* GET products page. */
+/* GET setup page. */
 router.get('/setup', optionalAuth, render.getSetupPage);
+
+/* GET docs page. */
+router.get('/docs', optionalAuth, (req, res) => render.getDocsPage(req, res));
+router.get('/docs/:id', optionalAuth, (req, res) => render.getDocsPage(req, res));
 
 /* GET license page. */
 router.get('/license', optionalAuth, render.getLicensePage);

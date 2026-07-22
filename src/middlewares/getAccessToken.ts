@@ -1,12 +1,13 @@
 import jwt, { JwtPayload } from 'jsonwebtoken';
 import { Request, Response, NextFunction } from 'express';
 import { IJwtPayload } from '../types/express';
+import { UserModel } from '../model/userModel';
 
 interface JwtData extends JwtPayload {
     id : string;
 }
 
-function getAccessFromCheck(req : Request, res : Response, next : NextFunction) {
+async function getAccessFromCheck(req : Request, res : Response, next : NextFunction) {
     // if (!req.cookies) {
     //     return res.redirect('/reg');
     // }
@@ -23,7 +24,16 @@ function getAccessFromCheck(req : Request, res : Response, next : NextFunction) 
     try {
         const decoded = jwt.verify(token, secret) as { id: string; role: 'user' | 'admin' | 'moderator' };
 
-        req.jwtUser = decoded as IJwtPayload;
+        // Fetch the freshest data directly from MongoDB to bypass outdated token roles
+        const userId = decoded.id;
+        const freshUser = await UserModel.findById(userId);
+
+        req.jwtUser = {
+            ...decoded,
+            role: freshUser ? (freshUser.role as 'user' | 'admin' | 'moderator') : decoded.role
+        };
+
+        (req as any).user = req.jwtUser;
 
         return next();
     } catch (error : unknown) {

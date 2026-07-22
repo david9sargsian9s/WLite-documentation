@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { volumeModel } from "../model/volumeModel";
 
 class RenderController {
     async getMainPage(req : Request, res : Response) {
@@ -100,6 +101,34 @@ class RenderController {
         }
     }
 
+    async getDocsPage(req : Request, res : Response) {
+        try {
+            const user = req.jwtUser || req.user || null;
+            const { id } = req.params;
+
+            const volumes = await volumeModel.find().sort({ order: 1 });
+
+            const targetId = id || (volumes[0] ? volumes[0].volumeId : null);
+            const currentVolume = volumes.find(vol => vol.volumeId === targetId) || null;
+
+            res.render('docs', {
+                    title : 'WLite - docs',
+                    pageStyles: [
+                        '/css/docs.css'
+                    ],
+                    user : user,
+                    volumes : volumes,
+                    currentVolume : currentVolume
+                }
+            );
+        } catch (error : unknown) {
+            if (error instanceof Error) {
+                return res.status(400).json({ error: error.message });
+            }
+            res.status(400).json({ error : error })
+        }
+    }
+
     async getWLite(req: Request, res: Response) {
         try {
             const user = req.jwtUser || req.user || null;
@@ -148,6 +177,33 @@ class RenderController {
                         '/css/privacy.css'
                     ],
                     user : user
+                }
+            );
+        } catch (error : unknown) {
+            if (error instanceof Error) {
+                return res.status(400).json({ error: error.message });
+            }
+            res.status(400).json({ error : error })
+        }
+    }
+
+    async getAdminPanel(req : Request, res : Response) {
+        try {
+            const user = req.jwtUser || req.user || null;
+        
+
+            // Determine the active tab based on the URL (e.g., /admin/docs -> docs)
+            // If you just went to /admin, set 'overview' as the default
+            const pathSegments = req.path.split('/');
+            const activeTab = pathSegments[2] || 'overview';
+
+            res.render('admin', {
+                    title : 'WLite - Core System Control Matrix',
+                    pageStyles: [
+                        '/css/admin.css'
+                    ],
+                    user : user,
+                    activeTab : activeTab //We MANDATORY pass it on to EJS so it doesn't explode!
                 }
             );
         } catch (error : unknown) {

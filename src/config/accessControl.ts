@@ -22,6 +22,7 @@ ac.grant('admin')
     .extend('moderator') // Inherits everything from moderator
     .createAny('user') // Can create users
     .updateAny('user') // Can modify any user
-    .deleteAny('user'); // Can delete any user
+    .deleteAny('user') // Can delete any user
+    .readAny('user');
 
 export default ac;
